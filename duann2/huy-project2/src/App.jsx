@@ -1,77 +1,60 @@
 import { useState } from 'react'
-import anh from './assets/anh.png'
-import nu from './assets/nu.png'
-import {ThongTin} from './compoment/nanana.jsx';
+const images = import.meta.glob("./assets/*.png", { eager: true });
+const avatars = {};
+for (const path in images) {
+  const name = path.split("/").pop();
+  avatars[name] = images[path].default;
+}
+import {ThongTin} from './compoment/nanana.jsx'; 
 import './App.css'
 function App(){
   return (
     <>
       <div id="grid-menber0">
         <ThongTin
-          avatar={anh}
+          avatar={avatars["1.png"]}
           hovaten="Trương Gia Huy"
           donvicongtac="MaLaisia"
         />
        <ThongTin
-        avatar={nu}
+         avatar={avatars["9.png"]}
           hovaten="Lưu Thị Ngọc Lành"
           donvicongtac="KonTum"
         />
         <ThongTin
-         avatar={anh}
+        avatar={avatars["3.png"]}
           hovaten="Nguyễn Hoàng Nam"
           donvicongtac="Phú Quốc"
         />
         <ThongTin
-         avatar={nu}
+          avatar={avatars["4.png"]}
           hovaten="A loi"
           donvicongtac="Campuchia"
         />
         <ThongTin 
-         avatar={anh}
+         avatar={avatars["5.png"]}
           hovaten="Nguyễn Quốc Cường"
           donvicongtac="Gia Lai"
         />
         <ThongTin 
-         avatar={anh}
+       avatar={avatars["6.png"]}
           hovaten="Phạm Tạ Quốc Thịnh"
           donvicongtac="KonTum"
         />
         <ThongTin
-         avatar={anh}
+          avatar={avatars["7.png"]}
           hovaten="Trần ĐÌnh Khánh"
           donvicongtac="Philipin"
         />
-
         <ThongTin
-         avatar={nu}
-          hovaten="Dương Thị Thanh Thủy"
+          avatar={avatars["2.png"]}
+          hovaten="Phan Thanh Thanh"
           donvicongtac="Quãng Ngãi"
         />
-
         <ThongTin
-         avatar={nu}
-          hovaten="lê Khánh Trúc"
+          avatar={avatars["8.png"]}
+          hovaten="Nguyen Nguyen Duc"
           donvicongtac="Khánh Hòa"
-        />
-
-        <ThongTin
-         avatar={nu}
-          hovaten="A Tuấn"
-          donvicongtac="Thanh Hóa"
-        />
-
-
-        <ThongTin
-         avatar={anh}
-          hovaten="A Ngọc Kiểm"
-          donvicongtac="Bắc Ninh"
-        />
-
-        <ThongTin
-         avatar={nu}
-          hovaten="A Tuấn Hưng"
-          donvicongtac="Quảng Bình"
         />
       </div>
     </>
